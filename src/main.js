@@ -71,15 +71,17 @@ function update() {
     const d = planSvg(W, H, tu.box, tu.deg);
     const ang = Math.min(tu.deg, 90 - tu.deg);
     s += `Put the box’s ${num(tu.box.p)} × ${num(tu.box.q)} face down in the middle, ` +
-      (ang < .5 ? 'square to the sheet, and fold all four sides up and over like an envelope. ' : `turned ${num(tu.deg > 45 ? 90 - tu.deg : tu.deg)}° from the sheet, as drawn. `) +
+      (ang < .5 ? 'square to the sheet, and fold all four sides up and over like an envelope. ' : `turned as drawn. `) +
       `Spare for overlap: ${floor1(tu.t)}. The red lines say how far two corners of the box should be from the sheet’s edges.</p>`;
     const hs = poly(sheet(W, H, tu.deg * Math.PI / 180));
     fold.set(() => [tu.box, hs]);
   } else {
     plan.innerHTML = ''; fold.clear();
-    s += (tu.t >= 0 ? `It would cover the box, but with only ${floor1(tu.t)} of overlap.` : 'I found no angle at which the sheet covers the box.') + '</p>';
+    s += (tu.t >= 0 ? `It would cover the box, but with only ${(Math.floor(tu.t * 100 + 1e-3) / 100).toFixed(2)} of overlap, less than you asked for.` : 'I found no angle at which the sheet covers the box.') + '</p>';
   }
   if (!okS && !okT) s += `<p>A square that works turned 45°: ${ceil1(diagonalSquare(l, w, h) + t)} on a side.</p>`;
+  if (okS && okT) s += `<p>Both work. ${tu.t > st.t + .05 * t + E && W * H < 1.35 * (x + t) * (y + t) ? 'Turned leaves more to overlap.' : 'Straight is the simpler one.'}${
+    W * H > 2 * (x + t) * (y + t) ? ` The sheet is far bigger than it needs to be: ${ceil1(x + t)} × ${ceil1(y + t)} cut from it is enough for a straight wrap.` : ''}</p>`;
   out.innerHTML = s;
 }
 let timer = 0;

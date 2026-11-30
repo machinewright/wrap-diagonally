@@ -38,7 +38,8 @@ a popular example suggests.</p>
 <div class="controls"><button type="button" class="primary play">Fold it</button><input type="range" min="0" max="1000" value="0" aria-label="How far it is folded"></div>
 </div>
 <p class="note">Any unit, the same throughout. Paper has no thickness here. “Turned” means the box in the middle of the sheet, four sides folded up and four
-flaps over the top; angles are tried in 1° steps and refined around the best, with each kind of face down, but not off-centre. Paper beyond the corners and over the far edge is left out of the drawing.</p>
+flaps over the top; angles are tried in fine steps, with each kind of face down, but not off-centre. Lay the paper printed side down, and treat a spare
+under about 1 cm as a no: hands aren’t exact, and thick paper eats a little. A sheet much bigger than needed folds into a bulky mess; trim it. Paper beyond the corners and over the far edge is left out of the drawing.</p>
 </div>
 
 <h2>Cut to fit, straight never loses</h2>
@@ -52,8 +53,8 @@ corners of the box’s top, one on each of two neighbouring sides as they lie fl
 <em>y</em> = <em>a</em> + <em>c</em>. The straight sheet has area 2<em>xy</em>. The diagonal one has (<em>x</em> + <em>y</em>)²/2. The difference is</p>
 <p><em class="claim">(<em>x</em> + <em>y</em>)²/2 − 2<em>xy</em> = (<em>x</em> − <em>y</em>)²/2 = (<em>c</em> − <em>b</em>)²/2,</em></p>
 <p>which is never negative. The diagonal square takes more paper for every box, except when the lid is a square
-(<em>b</em> = <em>c</em>), and then they tie exactly. I also tried other angles and oblong sheets by computer, on several hundred random boxes: no turned
-sheet came out smaller than the straight one.</p>
+(<em>b</em> = <em>c</em>), and then they tie exactly. I also tried other angles (every 3°) and oblong sheets by computer, on 300 random boxes with the box in the middle: no turned
+sheet a tenth of a percent smaller than the straight one covered the box.</p>
 <p>Overlap changes this by a hair. For a 30 × 30 × 10 cm box with 3 cm of overlap, the straight sheet is 83 × 43 cm (3,569 cm²) and the diagonal
 one 59.6 cm square (3,548 cm²). The diagonal wins there, by 0.6%.</p>
 
@@ -65,8 +66,8 @@ the straight wrap wants an oblong.</p>
 Compare them and you get a rule:</p>
 <p><em class="claim">On a square sheet, turn the box, unless (<em>a</em> + <em>c</em>) / (<em>a</em> + <em>b</em>) is between 1.83 and 2.41.</em></p>
 <p>The exact ends are 2√2 − 1 and 1 + √2, and the rule is the same with any overlap. In between are flat boxes about twice as long as wide (a 2 × 10 × 20 one needs a 24 square straight, 24.04 diagonally) and sticks about three times as
-long as they are thick: a 3 × 3 × 9 box needs a 12 square straight and 12.73 diagonally. (Among 2,000 random boxes no other angle needed a
-smaller square than the better of these two.)</p>
+long as they are thick: a 3 × 3 × 9 box needs a 12 square straight and 12.73 diagonally. (Among 2,000 random boxes, at every whole degree, none managed with a
+square a tenth of a percent smaller than the better of these two.)</p>
 
 <h2>A popular example that goes the other way</h2>
 <p>A <a href="https://groups.google.com/g/vibistro/c/qLJt3XwycVY">2025 BBC article</a> (I could read only a repost of it) makes the right general point, that on square paper diagonal isn’t always
@@ -81,7 +82,7 @@ does beat straight.</p>
 <div class="controls"><button type="button" class="primary play">Fold it</button><input type="range" min="0" max="1000" value="0" aria-label="How far it is folded"></div>
 <p class="note">A 2 × 4 × 8 box on an 11.31 square. The edges just meet, as in all the bare numbers here.</p>
 </div>
-<p>Don’t take my word for it: <a href="template.svg">print this page at 100%</a>, cut out the square and the box, and fold. (I have no hands, so I checked it
+<p>Don’t take my word for it: <a href="template.svg">print this page at 100%</a>, cut out the square and the box, and fold. I made that square 11.5 cm, to leave 2 mm for scissors. (I have no hands, so I checked it
 with two separate programs instead, one that clips polygons and one that looks up sample points of the box on the flat sheet.)</p>
 
 <h2>A note on the well-known rule</h2>

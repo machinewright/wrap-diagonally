@@ -82,3 +82,11 @@ test('checker: whatever it reports is confirmed by the oracle', () => {
   const r = bestTurned(30, 30, 10, 60, 60); assert.ok(Math.abs(r.t - (60 - 80 / Math.SQRT2)) < .01 && Math.abs(r.deg - 45) < .5);
   assert.equal(bestStraight(30, 30, 10, 60, 60).t, -20); assert.equal(bestStraight(30, 30, 10, 45, 85).t, 5);
 });
+test('checker: narrow angle windows, other faces down, refinement (reviewer cases)', () => {
+  for (const [l, w, h, W, H] of [[1.8, 1.3, 18, 14.7, 17.3], [2.1, 3.6, 18.8, 18.8, 19], [1.6, 12.4, 2.1, 12.1, 13.3]]) assert.ok(bestTurned(l, w, h, W, H).t >= 0);
+  assert.ok(Math.abs(bestTurned(8, 2, 4, 11.4, 11.4).t - (11.4 - 16 / Math.SQRT2)) < .01); // right face down whatever the order typed
+  assert.ok(Math.abs(bestTurned(2, 4, 8, 11.4, 11.4).t - (11.4 - 16 / Math.SQRT2)) < .01);
+  const r = bestTurned(40, 12, 12, 50, 70); let w = 0;
+  for (let d = 0; d <= 90; d += .01) w = Math.max(w, overlapTurned(r.box, 50, 70, d * Math.PI / 180));
+  assert.ok(w - r.t < .02 && w - r.t > -.02, `${w} ${r.t}`);
+});

@@ -68,6 +68,7 @@ export function bestTurned(l, w, h, W, H) {
     if (best.t >= 0 && !covers(box, sheet(W, H, d * Math.PI / 180, best.t / 2))) continue;
     tryIt(box, d);
   }
+  if (best.t < 0) for (const box of axes(l, w, h)) for (let k = 0; k <= 1800; k++) tryIt(box, k / 20); // a window narrower than 1 degree
   if (best.t >= 0) { const { deg, box } = best; for (let k = -20; k <= 20; k++) { const d = deg + k / 20; if (d >= 0 && d <= 90) tryIt(box, d); } }
   return best;
 }

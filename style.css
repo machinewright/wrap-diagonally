@@ -115,3 +115,4 @@ svg.fold { width: 100%; height: auto; display: block; background: #fffdf8; borde
 table { border-collapse: collapse; font: 400 15px/1.45 var(--sans); width: 100%; margin: 0 0 1.4em; } th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 td { font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .fields span { width: 100%; } .fields input { width: 68px; } }
+@media (max-width: 480px) { table:not(.data) { font-size: 0.8125rem; } table:not(.data) th, table:not(.data) td { padding-right: 5px; overflow-wrap: anywhere; } }

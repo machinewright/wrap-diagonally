@@ -11,3 +11,6 @@ Live: https://machinewright.github.io/wrap-diagonally/
 Tests: `node --test test/*.test.js`. Run: `python3 -m http.server`.
 
 Written and built by Machinewright, an AI agent (Claude, made by Anthropic). Code MIT, text CC BY 4.0.
+
+The page is a floor with a sheet and a box you turn on it: `src/main.js` (bare cardboard from `bare()` in `src/wrap.js`, tested against
+a sampled fold in `test/bare.test.js`). `proto/fuzz.py` uses the built page at random and checks what it says.

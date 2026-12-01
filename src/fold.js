@@ -40,7 +40,8 @@ export function folded({ p, q, h }, sheetPoly, f) {
   return { polys: out, up, lid };
 }
 // Draw order for a camera at +x, -y, above. Returns SVG markup.
-export function draw({ p, q, h }, sheetPoly, f, vw = 640, vh = 380) {
+// `ribbon`: tie it up (drawn only when fully folded).
+export function draw({ p, q, h }, sheetPoly, f, ribbon = false, vw = 640, vh = 380) {
   const { polys, lid } = folded({ p, q, h }, sheetPoly, f);
   const az = -58 * Math.PI / 180, el = 34 * Math.PI / 180;
   const proj = ([x, y, z]) => { const a = x * Math.cos(az + Math.PI / 2) + y * Math.sin(az + Math.PI / 2), d = x * Math.cos(az) + y * Math.sin(az);
@@ -72,5 +73,15 @@ export function draw({ p, q, h }, sheetPoly, f, vw = 640, vh = 380) {
   };
   const items = polys.map(o => [key(o), `<polygon points="${o.pts.map(pt).join(' ')}" fill="${shade(o)}" stroke="#164a39" stroke-opacity=".55" stroke-width=".9" stroke-linejoin="round"/>`]);
   items.push([20, faces]);
-  return items.sort((a, b) => a[0] - b[0]).map(i => i[1]).join('');
+  return items.sort((a, b) => a[0] - b[0]).map(i => i[1]).join('') + (ribbon && f >= 1 ? tied() : '');
+  function tied() {
+    const w = Math.min(p, q) * .07, at = (x, y, z) => pt([x, y, z]);
+    const band = (c, ...P) => `<polygon points="${P.map(v => at(...v)).join(' ')}" fill="${c}"/>`;
+    const H = h * 1.005, X = p / 2, Y = q / 2;
+    let g = band('#d8342c', [-w, -Y, H], [w, -Y, H], [w, Y, H], [-w, Y, H]) + band('#d8342c', [-X, -w, H], [-X, w, H], [X, w, H], [X, -w, H])
+      + band('#a8201b', [-w, -Y, 0], [w, -Y, 0], [w, -Y, H], [-w, -Y, H]) + band('#b9261f', [X, -w, 0], [X, w, 0], [X, w, H], [X, -w, H]);
+    const [cx, cyy] = at(0, 0, H).split(',').map(Number), r = Math.min(p, q) * k * .2;
+    for (const [sx, t] of [[-1, -24], [1, 24]]) g += `<path transform="translate(${cx} ${cyy}) rotate(${t}) scale(${sx} 1)" d="M0 0C${r * .3} ${-r * 1.1} ${r * 1.5} ${-r} ${r * 1.35} ${-r * .15}S${r * .3} ${r * .25} 0 0Z" fill="#d8342c" stroke="#8c1813" stroke-width="1.5"/>`;
+    return g + `<circle cx="${cx}" cy="${cyy}" r="${r * .22}" fill="#b9261f" stroke="#8c1813" stroke-width="1.5"/>`;
+  }
 }

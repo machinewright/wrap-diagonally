@@ -58,7 +58,7 @@ export function overlapTurned(box, W, H, th) {
   for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; f(m) ? lo = m : hi = m; }
   return lo;
 }
-const axes = (l, w, h) => [[l, w, h], [l, h, w], [w, h, l]].map(([x, y, z]) => ({ p: Math.max(x, y), q: Math.min(x, y), h: z }));
+export const axes = (l, w, h) => [[l, w, h], [l, h, w], [w, h, l]].map(([x, y, z]) => ({ p: Math.max(x, y), q: Math.min(x, y), h: z }));
 
 // Best turned placement found: each face down, every angle in 1 degree steps then refined; box in the middle.
 export function bestTurned(l, w, h, W, H) {
@@ -80,4 +80,31 @@ export function bestStraight(l, w, h, W, H) {
     if (t > best.t) best = { t, p, q, r, around, along, aroundIs: A, alongIs: L, swap: A !== W };
   }
   return best;
+}
+
+const rectPoly = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+// What of convex P lies outside the convex region hs, as convex pieces.
+function outside(P, hs) {
+  const out = [];
+  for (const [a, b, c] of hs) {
+    const o = clip(P, [-a, -b, -c]);
+    if (o.length > 2) out.push(o);
+    P = clip(P, [a, b, c]);
+    if (P.length < 3) break;
+  }
+  return out;
+}
+// What stays bare with this fold: pieces of the base and the four sides (where they lie on the flat paper) and of the top
+// (in the same coordinates as the base under it), and their share of the box's whole surface.
+export function bare({ p, q, h }, hs) {
+  const eps = 1e-7 * (p + q + h), g = hs.map(([a, b, c]) => [a, b, c + eps]), small = eps * (p + q);
+  const keep = ps => ps.filter(P => area(P) > small), sum = ps => ps.reduce((t, P) => t + area(P), 0);
+  const base = rectPoly(-p / 2, p / 2, -q / 2, q / 2);
+  const panels = [base, rectPoly(p / 2, p / 2 + h, -q / 2, q / 2), rectPoly(-p / 2 - h, -p / 2, -q / 2, q / 2),
+    rectPoly(-p / 2, p / 2, q / 2, q / 2 + h), rectPoly(-p / 2, p / 2, -q / 2 - h, -q / 2)];
+  const flat = keep(panels.flatMap(P => outside(P, g)));
+  let lid = [base];
+  for (const [ax, k] of [[0, p + h], [0, -p - h], [1, q + h], [1, -q - h]])
+    lid = keep(lid.flatMap(P => outside(P, g.map(([a, b, c]) => ax ? [a, -b, c - b * k] : [-a, b, c - a * k]))));
+  return { flat, lid, share: (sum(flat) + sum(lid)) / (2 * p * q + 2 * h * (p + q)) };
 }
